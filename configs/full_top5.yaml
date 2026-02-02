@@ -1,0 +1,51 @@
+# Configuration for FULL Top 5 training with ALL "No Finding" samples
+# Using complete dataset: 60,361 No Finding + other classes = ~97,798 total
+data_dir: "data_top5_full"
+num_classes: 5
+num_prototypes: 10
+batch_size: 16
+learning_rate: 1e-4  # Match the successful 60% run
+num_epochs: 15  # Short run - stop before overfitting like before
+device: "cuda"
+checkpoint_dir: "checkpoints_top5_full_nofinding"
+log_dir: "logs_top5_full_nofinding"
+save_base_model: true
+
+# Model architecture
+model_type: "prototype_cnn"
+backbone: "efficientnet_b4"
+freeze_backbone: false
+
+# Training parameters - MATCH 60% RUN + FOCAL LOSS
+weight_decay: 0.01  # Match AdamW default from 60% run
+grad_clip: 1.0
+proto_weight: 0.1
+lambda_reg: 0.01
+dropout: 0.5  # Match original
+focal_gamma: 2.0  # NEW: Focal loss (should prevent overfitting)
+
+# Data augmentation - ENHANCED
+use_augmentation: true
+resize_size: 224
+normalize_mean: [0.485, 0.456, 0.406]
+normalize_std: [0.229, 0.224, 0.225]
+random_rotate: 20
+random_crop: true
+random_brightness: 0.2
+random_contrast: 0.2
+use_mixup: true
+mixup_alpha: 0.2
+
+# Class names (Top 5 diseases)
+class_names:
+  - "No Finding"      # ALL 60,361 samples (no limit!)
+  - "Infiltration"    # ~13,183 samples
+  - "Atelectasis"     # ~11,545 samples
+  - "Effusion"        # ~9,264 samples
+  - "Consolidation"   # ~3,445 samples
+
+# Total: ~97,798 images (much more data than limited version!)
+
+# Data preparation command:
+# python src/prepare_full_dataset.py --mode full --output-dir data_top5_full
+

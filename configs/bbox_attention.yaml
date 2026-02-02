@@ -1,0 +1,39 @@
+# Configuration for fine-tuning with bbox attention
+data_dir: "data_subset_balanced"
+num_classes: 8
+num_prototypes: 10
+batch_size: 8
+learning_rate: 3e-5  # Lower LR for fine-tuning
+num_epochs: 30
+device: "cuda"
+checkpoint_dir: "checkpoints_bbox"
+log_dir: "logs_bbox"
+save_base_model: false
+
+# Fine-tuning parameters
+base_model_path: "checkpoints_top8/best.pth"
+freeze_backbone: true
+freeze_evidential: false
+use_bbox_attention: true
+bbox_weight: 0.3  # Weight for bbox attention loss
+
+# Model architecture
+model_type: "prototype_cnn"
+backbone: "efficientnet_b4"
+
+# Training parameters
+weight_decay: 1e-4
+grad_clip: 1.0
+proto_weight: 0.1
+lambda_reg: 0.1
+
+# Data augmentation
+use_augmentation: true
+resize_size: 224
+normalize_mean: [0.485, 0.456, 0.406]
+normalize_std: [0.229, 0.224, 0.225]
+
+# Bbox attention parameters
+bbox_file: "raw_data/BBox_List_2017.csv"
+attention_threshold: 0.5
+focus_region_weight: 2.0

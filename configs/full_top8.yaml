@@ -1,0 +1,48 @@
+# Configuration for FULL Top 8 training - ALL 106,865 images!
+# IMPROVED VERSION: Added regularization, smaller model, early stopping
+data_dir: "data_full"
+num_classes: 8
+num_prototypes: 10
+batch_size: 32  # Reduced from 48 for speed
+learning_rate: 1e-4  # Back to original - regularization prevents overfitting
+num_epochs: 30
+device: "cuda"
+checkpoint_dir: "checkpoints_full_top8_v2"
+log_dir: "logs_full_top8_v2"
+save_base_model: true
+
+# Model architecture
+model_type: "prototype_cnn"
+backbone: "efficientnet_b4"  # Restored - strong regularization prevents overfitting
+freeze_backbone: false
+
+# Training parameters - REGULARIZATION ADDED
+weight_decay: 1e-3  # Increased 10x for better regularization
+grad_clip: 1.0
+proto_weight: 0.1
+lambda_reg: 0.1
+dropout: 0.5  # NEW: Dropout for regularization
+
+# Data augmentation - ENHANCED
+use_augmentation: true
+resize_size: 224
+normalize_mean: [0.485, 0.456, 0.406]
+normalize_std: [0.229, 0.224, 0.225]
+random_rotate: 20  # Increased from 10
+random_crop: true
+random_brightness: 0.2
+random_contrast: 0.2
+use_mixup: true  # NEW: Mixup augmentation
+mixup_alpha: 0.2
+
+# Class names (Top 8 diseases)
+class_names:
+  - "No Finding"
+  - "Infiltration" 
+  - "Atelectasis"
+  - "Effusion"
+  - "Mass"
+  - "Nodule"
+  - "Pneumothorax"
+  - "Consolidation"
+
